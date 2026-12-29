@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEV/CARD // Asymmetric Telemetry & Stack Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- LEFT STICKY COMMAND RAIL & DOSSIER -->
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="spec-tag">TELEMETRY // GITHUB API v3</div>
+        <h1>DEV<span class="accent-slash">/</span>CARD</h1>
+        <p class="tagline">Architectural profile dossier, live commit pulse, language topology, and company stack matching.</p>
+      </div>
+
+      <form id="search-form" class="rail-form" autocomplete="off">
+        <div class="field-group">
+          <label for="username-input" class="sr-only">Primary GitHub Username</label>
+          <span class="prefix">@</span>
+          <input
+            type="text"
+            id="username-input"
+            placeholder="handle (e.g. shruti836)"
+            required
+          />
+        </div>
+
+        <div class="field-group hidden" id="compare-group">
+          <label for="compare-input" class="sr-only">Challenger GitHub Username</label>
+          <span class="prefix">VS @</span>
+          <input
+            type="text"
+            id="compare-input"
+            placeholder="challenger (e.g. gaearon)"
+          />
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" id="fetch-btn" class="btn-primary">INSPECT</button>
+          <button type="button" id="toggle-compare-btn" class="btn-secondary">+ VS MODE</button>
+        </div>
+      </form>
+
+      <div class="presets">
+        <span class="preset-label">QUICK LOAD:</span>
+        <button type="button" class="preset-chip" data-user="shruti836">shruti836</button>
+        <button type="button" class="preset-chip" data-user="sindresorhus">sindresorhus</button>
+        <button type="button" class="preset-chip" data-user="tj">tj</button>
+        <button type="button" class="preset-chip" data-user="yyx990803">yyx990803</button>
+      </div>
+
+      <!-- Anchored Dossier Card inside Sidebar -->
+      <section id="dossier-box" class="dossier-panel hidden">
+        <div class="panel-header">
+          <span class="mono">ID // DOSSIER</span>
+          <div class="action-cluster">
+            <button type="button" id="copy-md-btn" class="btn-mini" title="Copy Markdown table for GitHub README">COPY MD</button>
+            <button type="button" id="download-card-btn" class="btn-mini">↓ PNG</button>
+          </div>
+        </div>
+
+        <div class="card-top-meta">
+          <span class="archetype-badge" id="archetype-badge">FULL-STACK CRAFTER</span>
+          <span class="mono" id="member-since">EST. 2025</span>
+        </div>
+
+        <div class="identity-row">
+          <img id="avatar" src="" alt="Developer avatar" class="avatar" />
+          <div>
+            <h2 id="display-name">Developer</h2>
+            <a id="github-link" href="#" target="_blank" rel="noopener noreferrer" class="handle-link">@handle</a>
+            <p id="location-line" class="meta-sub"></p>
+          </div>
+        </div>
+
+        <p id="bio-text" class="bio-copy"></p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="kpi-num" id="stat-repos">0</span>
+            <span class="kpi-lbl">REPOS</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-num" id="stat-followers">0</span>
+            <span class="kpi-lbl">FOLLOWERS</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-num" id="stat-stars">0</span>
+            <span class="kpi-lbl">STARS</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-num" id="stat-impact">0.0</span>
+            <span class="kpi-lbl">STARS/REPO</span>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- RIGHT ASYMMETRIC BENTO STAGE -->
+    <main class="main-stage">
+      <!-- Loading State -->
+      <section id="loading-panel" class="status-box hidden" aria-live="polite">
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+        <p class="mono">STREAMING PROFILE, EVENTS &amp; REPOSITORY GRAPH...</p>
+      </section>
+
+      <!-- Error State -->
+      <section id="error-panel" class="status-box error-box hidden" role="alert">
+        <span class="error-code" id="error-code">ERR_404</span>
+        <h2 id="error-title">Handle Not Found</h2>
+        <p id="error-desc">Verify the username spelling and try again.</p>
+      </section>
+
+      <!-- Bento Workspace -->
+      <section id="workspace" class="bento-workspace hidden">
+        <!-- Versus Telemetry Strip (Visible in VS Mode) -->
+        <article id="versus-panel" class="panel versus-panel hidden">
+          <div class="panel-header">
+            <span class="mono">HEAD-TO-HEAD // COMPARISON MATRIX</span>
+            <span class="mono accent-text">VS MODE ACTIVE</span>
+          </div>
+          <div id="versus-grid" class="versus-grid"></div>
+        </article>
+
+        <!-- TOP BENTO ROW: Activity Pulse + Language & Repo Split -->
+        <div class="bento-top-row">
+          <!-- Recent Public Activity Stream -->
+          <article class="panel activity-panel">
+            <div class="panel-header">
+              <span class="mono">PULSE // RECENT PUBLIC ACTIVITY</span>
+              <span class="mono" id="activity-badge">30-DAY WINDOW</span>
+            </div>
+            <div class="pulse-summary" id="pulse-summary">Scanning public event stream...</div>
+            <ul id="activity-feed" class="activity-feed"></ul>
+          </article>
+
+          <!-- Language Donut + Original vs Fork Ratio -->
+          <article class="panel lang-panel">
+            <div class="panel-header">
+              <span class="mono">TOPOLOGY // STACK &amp; ORIGIN</span>
+              <span class="mono" id="lang-summary">0 LANGUAGES</span>
+            </div>
+
+            <div class="origin-meter" id="origin-meter">
+              <div class="origin-labels mono">
+                <span id="orig-count-lbl">ORIGINAL: 0</span>
+                <span id="fork-count-lbl">FORKS: 0</span>
+              </div>
+              <div class="origin-bar">
+                <div id="orig-fill" class="orig-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="donut-row">
+              <div class="donut-wrap">
+                <svg id="lang-donut" viewBox="0 0 160 160" class="donut-svg" aria-label="Language breakdown chart"></svg>
+                <div class="donut-center">
+                  <span class="donut-top-lang" id="top-lang-label">—</span>
+                  <span class="donut-sub">PRIMARY</span>
+                </div>
+              </div>
+              <ul id="lang-list" class="lang-list"></ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- MIDDLE BAND: Company & Stack Matchmaker -->
+        <article class="panel company-panel">
+          <div class="panel-header">
+            <span class="mono">CAREER RADAR // RECOMMENDED COMPANIES TO BUILD WITH</span>
+            <span class="mono accent-text" id="recommended-track">FULL-STACK PRODUCT</span>
+          </div>
+          <p class="pitch-banner" id="pitch-banner"></p>
+          <div id="company-grid" class="company-grid"></div>
+        </article>
+
+        <!-- BOTTOM MATRIX: Repositories with Live Demo Links & Topics -->
+        <article class="panel repos-panel">
+          <div class="panel-header">
+            <span class="mono">INDEX // REPOSITORY MATRIX</span>
+            <div class="sort-controls">
+              <button type="button" class="sort-btn active" data-sort="stars">★ STARS</button>
+              <button type="button" class="sort-btn" data-sort="recent">◷ RECENT</button>
+              <button type="button" class="sort-btn" data-sort="live">↗ LIVE DEMOS</button>
+            </div>
+          </div>
+          <div id="repos-grid" class="repos-grid"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
